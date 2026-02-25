@@ -5,29 +5,30 @@
 </div>
 
 ```typescript
-<?php
+interface Student {
+    name: string;
+    major: string;
+    university: string;
+}
 
-class Viesloxy {
-    private string $name = "Vito Aditya";
-    private string $major = "Informatics Engineering";
-    private string $university = "Airlangga University";
+class Viesloxy implements Student {
+    name = "Vito Aditya";
+    major = "Informatics Engineering";
+    university = "Airlangga University";
 
-    public function introduce(): void {
-        echo "Hi 👋 I'm {$this->name}, an {$this->major} student at {$this->university} who loves exploring technology and design to create meaningful digital experiences.\n";
+    public introduce(): void {
+        console.log(`Hi I'm ${this.name}, an ${this.major} student at ${this.university}.`);
+        console.log("I love exploring technology and design to create meaningful digital experiences.");
     }
 
-    public function explore(string $focus): void {
-        echo "🔍 Currently exploring {$focus}.\n";
+    public explore(focus: string): void {
+        console.log(`Currently exploring ${focus}.`);
     }
 }
 
-$vito = new Viesloxy();
-$vito->introduce();
-
-$vito->explore("full-stack web development");
-
-?>
-
+const vito = new Viesloxy();
+vito.introduce();
+vito.explore("full-stack web development");
 ```
 
 <div align="center">
